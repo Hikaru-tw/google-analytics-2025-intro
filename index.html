@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Analytics - 了解 GA4</title>
+    <!-- Highlight.js theme: Atom One Dark -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"
+    />
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- Title Slide -->
+        <section>
+          <h1>Google Analytics</h1>
+          <h3>從 Universal Analytics 到 GA4</h3>
+          <p><small>了解網站分析的演變</small></p>
+        </section>
+
+        <!-- Agenda -->
+        <section>
+          <h2>我們將涵蓋的內容</h2>
+          <ul>
+            <li class="fragment">Google Analytics 簡史</li>
+            <li class="fragment">Universal Analytics (UA) 概覽</li>
+            <li class="fragment">GA4 介紹</li>
+            <li class="fragment">主要差異：UA 與 GA4</li>
+            <li class="fragment">開始使用 GA4</li>
+          </ul>
+        </section>
+
+        <!-- History Section -->
+        <section>
+          <section>
+            <h2>📜 資料流演變</h2>
+            <p>從直接嵌入到 GTM 的演進</p>
+          </section>
+
+          <section>
+            <div class="ga-section ga-section--early">
+              <h3>1️⃣ 早期 Google Analytics</h3>
+              <p class="ga-section__subtitle">
+                <small>Classic GA / ga.js (≈ 2005–2012)</small>
+              </p>
+
+              <div class="ga-two-col">
+                <div>
+                  <div class="flow-box flow-box--neutral">
+                    網站 → Google Analytics
+                  </div>
+                  <pre><code data-line-numbers class="language-javascript" data-trim>
+                    var _gaq = _gaq || [];
+                    _gaq.push(['_setAccount', 'UA-XXXXXX-1']);
+                    _gaq.push(['_trackPageview']);
+
+                    (function() {
+                      var ga = document.createElement('script');
+                      ga.src = 'https://www.google-analytics.com/ga.js';
+                      document.head.appendChild(ga);
+                    })();
+                  </code></pre>
+                </div>
+
+                <div class="ga-side">
+                  <div class="ga-card">
+                    <h4 class="ga-card__title ga-card__title--bad">
+                      缺點（更多是「維運成本」）
+                    </h4>
+                    <ul class="clean-list ga-list ga-list--bad">
+                      <li>
+                        ❌ 沒有代碼管理工具：任何事件/變更都要更改已部署的代碼
+                      </li>
+                      <li>
+                        ❌ 事件追蹤難標準化：命名與參數容易分歧、難治理
+                        <div
+                          style="
+                            background: #fff3cd;
+                            padding: 12px;
+                            margin-top: 10px;
+                            border-radius: 5px;
+                            text-align: left;
+                            font-size: 0.65em;
+                            color: #333;
+                          "
+                        >
+                          <strong>情境：</strong
+                          >三個行銷活動都需要追蹤「點擊連到主網站」的按鈕<br /><br />
+
+                          <strong>問題：</strong
+                          >三位不同的開發者在不同時期實作，寫法各異：
+                        </div>
+                        <pre><code data-line-numbers class="language-javascript" data-trim>
+// 🎯 2020 年春季活動 - 開發者 A
+_gaq.push(['_trackEvent', 'Link', 'click_home', 'campaign_a']);
+
+// 🎯 2021 年夏季活動 - 開發者 B（不同人）
+_gaq.push(['_trackEvent', 'Navigation', 'homepage_link', 'CampaignB']);
+
+// 🎯 2022 年秋季活動 - 開發者 C（又是不同人）
+_gaq.push(['_trackEvent', 'Click', 'main-site-link', 'promo-c']);
+</code></pre>
+                        <div
+                          style="
+                            background: #f8d7da;
+                            padding: 12px;
+                            margin-top: 5px;
+                            border-radius: 5px;
+                            text-align: left;
+                            font-size: 0.6em;
+                            color: #721c24;
+                          "
+                        >
+                          <strong>❌ 造成的問題：</strong><br />
+                          • 行銷主管想知道「總共有多少人點擊連到主網站」→
+                          <strong>無法統計！</strong><br />
+                          • 三種不同寫法分散在不同報表，需要手動加總<br />
+                          • 新人接手時不知道要用哪一種格式<br />
+                          • 無法建立統一的追蹤規範，每次都要重新溝通
+                        </div>
+                      </li>
+                    </ul>
+                    <p class="ga-note">
+                      結論：行銷需求一變，就要排開發、走部署流程。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3>2️⃣ Universal Analytics</h3>
+            <p><small>analytics.js / gtag.js (≈ 2013–2020)</small></p>
+            <div style="display: flex; justify-content: space-around">
+              <div style="width: 45%">
+                <h4>選項 A：直接嵌入</h4>
+                <div
+                  style="
+                    background: #e0e0e0;
+                    padding: 5px;
+                    border-radius: 5px;
+                    color: #333;
+                    font-size: 0.8em;
+                  "
+                >
+                  網站 → GA
+                </div>
+                <pre><code class="language-javascript" style="font-size: 0.6em;" data-trim>
+ga('create', 'UA-XXXXXX-1', 'auto');
+ga('send', 'pageview');
+                </code></pre>
+              </div>
+              <div style="width: 45%">
+                <h4>選項 B：使用 GTM</h4>
+                <div
+                  style="
+                    background: #e0e0e0;
+                    padding: 5px;
+                    border-radius: 5px;
+                    color: #333;
+                    font-size: 0.8em;
+                  "
+                >
+                  網站 → GTM → GA
+                </div>
+                <p style="font-size: 0.6em">GTM 處理瀏覽量、事件、自訂維度</p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3>3️⃣ 為什麼引入 GTM？</h3>
+            <p><small>將追蹤與程式碼部署分離</small></p>
+            <div style="text-align: left; font-size: 0.8em">
+              <p><strong>GTM 之前的問題：</strong></p>
+              <ul>
+                <li>行銷人員依賴開發人員加入 GA 事件、廣告像素等</li>
+                <li>每次變更 → PR → 部署 → 風險</li>
+              </ul>
+              <p><strong>GTM 解決方案：</strong></p>
+              <div
+                style="
+                  background: #f0f0f0;
+                  padding: 10px;
+                  border-radius: 5px;
+                  color: #333;
+                "
+              >
+                網站 → GTM
+                <ul style="margin: 0; padding-left: 20px">
+                  <li>├─ GA</li>
+                  <li>├─ Ads</li>
+                  <li>└─ Custom scripts</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3>4️⃣ GA4 時代</h3>
+            <p><small>目前</small></p>
+            <div
+              style="
+                background: #e8f0fe;
+                padding: 10px;
+                border-radius: 5px;
+                color: #333;
+                margin-bottom: 20px;
+              "
+            >
+              網站 → GTM (推薦) → GA4
+            </div>
+            <ul style="font-size: 0.8em">
+              <li>雖然 GA4 不強制要求 GTM，但...</li>
+              <li>事件導向模型讓 GTM 更實用</li>
+              <li>特別適用於：捲動、點擊、SPA 路由變更</li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- Universal Analytics Overview -->
+        <section>
+          <section data-background="#4285f4">
+            <h2>🔍 Universal Analytics</h2>
+            <p>我們過去所熟知的</p>
+          </section>
+
+          <section>
+            <h3>UA 資料模型</h3>
+            <p>基於工作階段的追蹤</p>
+            <img
+              src="https://via.placeholder.com/600x300/4285f4/ffffff?text=Session+Based+Model"
+              alt="Session Model"
+              style="border-radius: 10px"
+            />
+            <ul>
+              <li class="fragment">使用者 → 工作階段 → 匹配</li>
+              <li class="fragment">瀏覽量、事件、交易</li>
+              <li class="fragment">30 分鐘工作階段逾時</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>UA 主要功能</h3>
+            <ul>
+              <li>跳出率追蹤</li>
+              <li>目標與轉換</li>
+              <li>電子商務追蹤</li>
+              <li>自訂維度與指標</li>
+              <li>檢視與篩選器</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>UA 的限制</h3>
+            <ul>
+              <li class="fragment">依賴 Cookie 的追蹤</li>
+              <li class="fragment">有限的跨裝置追蹤</li>
+              <li class="fragment">獨立的應用程式與網頁資源</li>
+              <li class="fragment">第三方 Cookie 的隱私疑慮</li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- GA4 Introduction -->
+        <section>
+          <section data-background="#34a853">
+            <h2>🚀 Google Analytics 4</h2>
+            <p>下一代分析工具</p>
+          </section>
+
+          <section>
+            <h3>GA4 資料模型</h3>
+            <p>基於事件的追蹤</p>
+            <ul>
+              <li class="fragment"><strong>一切皆為事件</strong></li>
+              <li class="fragment">事件帶有參數</li>
+              <li class="fragment">不再區分匹配類型</li>
+              <li class="fragment">使用者 → 事件（帶參數）</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>自動收集事件</h3>
+            <p>GA4 開箱即用的追蹤功能：</p>
+            <ul>
+              <li><code>page_view</code></li>
+              <li><code>first_visit</code></li>
+              <li><code>session_start</code></li>
+              <li><code>user_engagement</code></li>
+              <li><code>scroll</code></li>
+              <li><code>click</code> (outbound)</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>GA4 主要功能</h3>
+            <ul>
+              <li class="fragment">機器學習與 AI 預測</li>
+              <li class="fragment">跨平台追蹤（網頁 + 應用程式）</li>
+              <li class="fragment">以隱私為中心的設計</li>
+              <li class="fragment">BigQuery 整合（免費！）</li>
+              <li class="fragment">加強型評估</li>
+              <li class="fragment">探索報表</li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- Comparison -->
+        <section>
+          <section data-background="#fbbc04">
+            <h2>⚖️ UA 與 GA4</h2>
+            <p style="color: #333">主要差異</p>
+          </section>
+
+          <section>
+            <h3>資料模型比較</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Universal Analytics</th>
+                  <th>GA4</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>基於工作階段</td>
+                  <td>基於事件</td>
+                </tr>
+                <tr class="fragment">
+                  <td>匹配類型（瀏覽量、事件等）</td>
+                  <td>一切皆為事件</td>
+                </tr>
+                <tr class="fragment">
+                  <td>跳出率</td>
+                  <td>參與度</td>
+                </tr>
+                <tr class="fragment">
+                  <td>目標</td>
+                  <td>轉換</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section>
+            <h3>指標變更</h3>
+            <ul>
+              <li class="fragment"><strong>跳出率</strong> → 參與度</li>
+              <li class="fragment"><strong>工作階段</strong> → 互動工作階段</li>
+              <li class="fragment">
+                <strong>平均工作階段時間</strong> → 平均參與時間
+              </li>
+              <li class="fragment"><strong>目標</strong> → 轉換事件</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>GA4 有什麼新功能？</h3>
+            <ul>
+              <li class="fragment">🔮 預測指標</li>
+              <li class="fragment">🎯 預測目標對象</li>
+              <li class="fragment">📊 免費 BigQuery 匯出</li>
+              <li class="fragment">🔒 隱私控制項</li>
+              <li class="fragment">🤖 AI 驅動的洞察</li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- Getting Started -->
+        <section>
+          <section data-background="#ea4335">
+            <h2>🏁 開始使用</h2>
+            <p>設定 GA4</p>
+          </section>
+
+          <section>
+            <h3>步驟 1：建立 GA4 資源</h3>
+            <ol>
+              <li>前往 Google Analytics 管理介面</li>
+              <li>點擊「建立資源」</li>
+              <li>輸入資源名稱</li>
+              <li>設定資料串流</li>
+            </ol>
+          </section>
+
+          <section>
+            <h3>步驟 2：新增資料串流</h3>
+            <p>選擇您的平台：</p>
+            <ul>
+              <li>🌐 網頁</li>
+              <li>📱 iOS 應用程式</li>
+              <li>🤖 Android 應用程式</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>步驟 3：安裝追蹤程式碼</h3>
+            <pre><code class="language-html" data-trim>
+&lt;!-- Google tag (gtag.js) --&gt;
+&lt;script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXX"&gt;&lt;/script&gt;
+&lt;script&gt;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXX');
+&lt;/script&gt;
+            </code></pre>
+          </section>
+
+          <section>
+            <h3>步驟 4：驗證設定</h3>
+            <ul>
+              <li class="fragment">檢查即時報表</li>
+              <li class="fragment">使用 DebugView</li>
+              <li class="fragment">使用 Tag Assistant 測試</li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- Summary -->
+        <section>
+          <h2>📝 重點摘要</h2>
+          <ul>
+            <li class="fragment">GA4 是基於事件，而非基於工作階段</li>
+            <li class="fragment">隱私優先的方法</li>
+            <li class="fragment">統一的網頁與應用程式追蹤</li>
+            <li class="fragment">內建機器學習</li>
+            <li class="fragment">免費 BigQuery 整合</li>
+          </ul>
+        </section>
+
+        <!-- Thank You -->
+        <section
+          data-background-gradient="linear-gradient(to bottom, #1a73e8, #0d47a1)"
+        >
+          <h2>謝謝！ 🙏</h2>
+          <p>有問題嗎？</p>
+          <p><small>準備好探索 GA4 了！</small></p>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

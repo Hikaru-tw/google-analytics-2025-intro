@@ -1,0 +1,324 @@
+/* Custom styles for GA4 Presentation */
+
+/* Google Brand Colors */
+:root {
+  --google-blue: #4285f4;
+  --google-red: #ea4335;
+  --google-yellow: #fbbc04;
+  --google-green: #34a853;
+  --google-dark: #202124;
+  --google-light: #f8f9fa;
+}
+
+/* Override reveal.js defaults */
+.reveal {
+  font-family: "Google Sans", "Roboto", system-ui, -apple-system, sans-serif;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  font-family: "Google Sans", "Roboto", system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  text-transform: none;
+}
+
+.reveal h1 {
+  font-size: 2.5em;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.reveal h2 {
+  font-size: 1.8em;
+  color: var(--google-dark);
+}
+
+.reveal h3 {
+  font-size: 1.4em;
+  color: var(--google-blue);
+}
+
+/* Slide backgrounds */
+.reveal section[data-background-color="#4285f4"] h2,
+.reveal section[data-background-color="#34a853"] h2,
+.reveal section[data-background-color="#ea4335"] h2,
+.reveal section[data-background="#4285f4"] h2,
+.reveal section[data-background="#34a853"] h2,
+.reveal section[data-background="#ea4335"] h2 {
+  color: white;
+}
+
+.reveal section[data-background="#4285f4"] p,
+.reveal section[data-background="#34a853"] p,
+.reveal section[data-background="#ea4335"] p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Lists styling */
+.reveal ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.reveal ul li {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+  position: relative;
+}
+
+.reveal ul li::before {
+  content: "▸";
+  color: var(--google-blue);
+  position: absolute;
+  left: 0;
+}
+
+.reveal ul.clean-list li {
+  padding-left: 0;
+}
+
+.reveal ul.clean-list li::before {
+  content: none;
+}
+
+.reveal ol {
+  padding-left: 1.5em;
+}
+
+.reveal ol li {
+  margin: 0.5em 0;
+}
+
+/* Timeline styling */
+.timeline p {
+  text-align: left;
+  padding: 0.5em 1em;
+  border-left: 3px solid var(--google-blue);
+  margin: 0.5em 0;
+  background: rgba(66, 133, 244, 0.1);
+  border-radius: 0 8px 8px 0;
+}
+
+/* Table styling */
+.reveal table {
+  border-collapse: collapse;
+  margin: 1em auto;
+  font-size: 0.8em;
+}
+
+.reveal table th {
+  background: var(--google-blue);
+  color: white;
+  padding: 0.75em 1.5em;
+}
+
+.reveal table td {
+  padding: 0.75em 1.5em;
+  border-bottom: 1px solid #ddd;
+}
+
+.reveal table tr:nth-child(even) {
+  background: var(--google-light);
+}
+
+/* Code blocks */
+.reveal pre {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  font-size: 0.55em;
+}
+
+.reveal code {
+  font-family: "Fira Code", "Monaco", "Consolas", monospace;
+  background: var(--google-light);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* Fragment animations */
+.reveal .fragment {
+  transition: all 0.3s ease;
+}
+
+.reveal .fragment.visible {
+  opacity: 1;
+}
+
+/* Small text */
+.reveal small {
+  color: rgba(32, 33, 36, 0.72);
+}
+
+.reveal section[data-background] small,
+.reveal section[data-background-color] small,
+.reveal section[data-background="#4285f4"] small,
+.reveal section[data-background="#34a853"] small,
+.reveal section[data-background="#ea4335"] small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* GA section UI */
+.ga-section {
+  text-align: left;
+}
+
+.ga-section__subtitle {
+  margin-top: -0.4em;
+}
+
+.ga-two-col {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.flow-box {
+  background: var(--google-light);
+  border: 1px solid rgba(32, 33, 36, 0.12);
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--google-dark);
+  font-weight: 500;
+}
+
+.flow-box--neutral {
+  background: rgba(66, 133, 244, 0.08);
+  border-color: rgba(66, 133, 244, 0.25);
+}
+
+.ga-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ga-card {
+  background: #fff;
+  border: 1px solid rgba(32, 33, 36, 0.12);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+}
+
+.ga-card__title {
+  margin: 0 0 0.6em;
+  font-size: 0.9em;
+  color: var(--google-dark);
+}
+
+.ga-card__title--good {
+  color: var(--google-green);
+}
+
+.ga-card__title--bad {
+  color: var(--google-red);
+}
+
+.ga-list {
+  margin: 0;
+  font-size: 0.75em;
+}
+
+.ga-list li {
+  margin: 0.4em 0;
+  line-height: 1.35;
+}
+
+.ga-note {
+  margin: 0.8em 0 0;
+  font-size: 0.7em;
+  color: rgba(32, 33, 36, 0.72);
+}
+
+.ga-section--early pre {
+  margin-top: 10px;
+  font-size: 0.5em;
+}
+
+@media (max-width: 1100px) {
+  .ga-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Progress bar */
+.reveal .progress {
+  background: rgba(0, 0, 0, 0.1);
+  height: 4px;
+}
+
+.reveal .progress span {
+  background: var(--google-blue);
+}
+
+/* Slide number */
+.reveal .slide-number {
+  background: var(--google-blue);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px 0 0 0;
+  font-size: 14px;
+}
+
+/* Images */
+.reveal img {
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Emoji sizing */
+.reveal h2 .emoji,
+.reveal h2 {
+  font-size: 1.8em;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.vanilla:hover {
+  filter: drop-shadow(0 0 2em #f7df1eaa);
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}

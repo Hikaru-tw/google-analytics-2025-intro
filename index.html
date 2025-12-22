@@ -83,26 +83,26 @@
                             margin-top: 10px;
                             border-radius: 5px;
                             text-align: left;
-                            font-size: 0.65em;
+                            font-size: 0.8em;
                             color: #333;
                           "
                         >
                           <strong>情境：</strong
-                          >三個行銷活動都需要追蹤「點擊連到主網站」的按鈕<br /><br />
-
+                          >三個行銷活動都需要追蹤「點擊連到主網站」的連接<br /><br />
                           <strong>問題：</strong
                           >三位不同的開發者在不同時期實作，寫法各異：
                         </div>
                         <pre><code data-line-numbers class="language-javascript" data-trim>
-// 🎯 2020 年春季活動 - 開發者 A
-_gaq.push(['_trackEvent', 'Link', 'click_home', 'campaign_a']);
+                          // 🎯 2020 年新年活動 - 開發者 A
+                          _gaq.push(['_trackEvent', 'Link', 'click_home', 'campaign_a']);
 
-// 🎯 2021 年夏季活動 - 開發者 B（不同人）
-_gaq.push(['_trackEvent', 'Navigation', 'homepage_link', 'CampaignB']);
+                          // 🎯 2021 年新年活動  - 開發者 B（不同人）
+                          _gaq.push(['_trackEvent', 'Navigation', 'homepage_link', 'CampaignB']);
 
-// 🎯 2022 年秋季活動 - 開發者 C（又是不同人）
-_gaq.push(['_trackEvent', 'Click', 'main-site-link', 'promo-c']);
-</code></pre>
+                          // 🎯 2022 年新年活動  - 開發者 C（又是不同人）
+                          _gaq.push(['_trackEvent', 'Click', 'main-site-link', 'promo-c']);
+                          </code>
+                        </pre>
                         <div
                           style="
                             background: #f8d7da;
@@ -110,22 +110,20 @@ _gaq.push(['_trackEvent', 'Click', 'main-site-link', 'promo-c']);
                             margin-top: 5px;
                             border-radius: 5px;
                             text-align: left;
-                            font-size: 0.6em;
+                            font-size: 0.8em;
                             color: #721c24;
                           "
                         >
                           <strong>❌ 造成的問題：</strong><br />
                           • 行銷主管想知道「總共有多少人點擊連到主網站」→
-                          <strong>無法統計！</strong><br />
-                          • 三種不同寫法分散在不同報表，需要手動加總<br />
+                          <strong>很難統計！</strong><br />
+                          •
+                          三種不同寫法分散在不同GA報表，需要花時間搜尋手動加總<br />
                           • 新人接手時不知道要用哪一種格式<br />
                           • 無法建立統一的追蹤規範，每次都要重新溝通
                         </div>
                       </li>
                     </ul>
-                    <p class="ga-note">
-                      結論：行銷需求一變，就要排開發、走部署流程。
-                    </p>
                   </div>
                 </div>
               </div>
@@ -135,7 +133,9 @@ _gaq.push(['_trackEvent', 'Click', 'main-site-link', 'promo-c']);
           <section>
             <h3>2️⃣ Universal Analytics</h3>
             <p><small>analytics.js / gtag.js (≈ 2013–2020)</small></p>
-            <div style="display: flex; justify-content: space-around">
+            <div
+              style="display: flex; justify-content: space-around; gap: 20px"
+            >
               <div style="width: 45%">
                 <h4>選項 A：直接嵌入</h4>
                 <div
@@ -150,8 +150,10 @@ _gaq.push(['_trackEvent', 'Click', 'main-site-link', 'promo-c']);
                   網站 → GA
                 </div>
                 <pre><code class="language-javascript" style="font-size: 0.6em;" data-trim>
-ga('create', 'UA-XXXXXX-1', 'auto');
-ga('send', 'pageview');
+                  ga('create', 'UA-XXXXXX-1', 'auto');
+                  ga('send', 'pageview');
+                  // 事件：類別、動作、標籤、值
+                  ga('send', 'event', 'CTA', 'click', 'hero_cta', 1);
                 </code></pre>
               </div>
               <div style="width: 45%">
@@ -167,34 +169,22 @@ ga('send', 'pageview');
                 >
                   網站 → GTM → GA
                 </div>
-                <p style="font-size: 0.6em">GTM 處理瀏覽量、事件、自訂維度</p>
-              </div>
-            </div>
-          </section>
-
-          <section>
-            <h3>3️⃣ 為什麼引入 GTM？</h3>
-            <p><small>將追蹤與程式碼部署分離</small></p>
-            <div style="text-align: left; font-size: 0.8em">
-              <p><strong>GTM 之前的問題：</strong></p>
-              <ul>
-                <li>行銷人員依賴開發人員加入 GA 事件、廣告像素等</li>
-                <li>每次變更 → PR → 部署 → 風險</li>
-              </ul>
-              <p><strong>GTM 解決方案：</strong></p>
-              <div
-                style="
-                  background: #f0f0f0;
-                  padding: 10px;
-                  border-radius: 5px;
-                  color: #333;
-                "
-              >
-                網站 → GTM
-                <ul style="margin: 0; padding-left: 20px">
-                  <li>├─ GA</li>
-                  <li>├─ Ads</li>
-                  <li>└─ Custom scripts</li>
+                <p style="font-size: 0.6em">GTM 好處</p>
+                <ul style="font-size: 0.7em; text-align: left; margin-top: 8px">
+                  <li>一個容器：網站只嵌 GTM 一次，之後標籤都在介面管理</li>
+                  <li>免寫碼：行銷自行開/關轉換、再行銷標籤，不用等開發排期</li>
+                  <li>命名不亂：大家共用同一套欄位與名稱</li>
+                  <li>還原上一版本：每次發布都留版本，出事能一鍵回上一步</li>
+                  <li>安全機制：權限分級，誰能改、誰能發一目了然</li>
+                  <li>先測試再上：預覽/除錯模式先看事件有沒有送對</li>
+                  <li>
+                    一地多用：同一筆事件可同時送 GA、FB Pixel、Google 360、CRM
+                  </li>
+                  <li>一致的受眾：同一套事件餵給廣告平台，目標受眾定義一致</li>
+                  <li>
+                    官方整合：支援 Google Ads、Campaign Manager 360
+                    (Floodlight)、Analytics 360、Optimize 360
+                  </li>
                 </ul>
               </div>
             </div>
@@ -215,9 +205,10 @@ ga('send', 'pageview');
               網站 → GTM (推薦) → GA4
             </div>
             <ul style="font-size: 0.8em">
-              <li>雖然 GA4 不強制要求 GTM，但...</li>
-              <li>事件導向模型讓 GTM 更實用</li>
-              <li>特別適用於：捲動、點擊、SPA 路由變更</li>
+              <li>事件導向模型：一切皆事件，捲動/點擊/路由變更都能量測</li>
+              <li>跨平台：同一套事件可覆蓋網站與 App，路徑不再分家</li>
+              <li>行銷友善：受眾可同步到 Google Ads/CM360，用於再行銷與出價</li>
+              <li>資料自由度：免費匯出 BigQuery，原始事件可做更深分析</li>
             </ul>
           </section>
         </section>
@@ -300,12 +291,24 @@ ga('send', 'pageview');
           <section>
             <h3>GA4 主要功能</h3>
             <ul>
-              <li class="fragment">機器學習與 AI 預測</li>
-              <li class="fragment">跨平台追蹤（網頁 + 應用程式）</li>
-              <li class="fragment">以隱私為中心的設計</li>
-              <li class="fragment">BigQuery 整合（免費！）</li>
-              <li class="fragment">加強型評估</li>
-              <li class="fragment">探索報表</li>
+              <li class="fragment">
+                開箱事件：瀏覽、捲動、站外點擊、檔案下載、站內搜尋
+              </li>
+              <li class="fragment">跨平台：同時追蹤網站 + App，路徑不再分家</li>
+              <li class="fragment">探索報表：路徑、漏斗、分群分析快速拖拉</li>
+              <li class="fragment">預測力：流失/購買可能性、預測目標對象</li>
+              <li class="fragment">
+                免費 BigQuery 匯出：原始事件資料直接進數據倉
+              </li>
+              <li class="fragment">
+                廣告受眾共用：事件與受眾一鍵同步到 Google Ads/CM360
+              </li>
+              <li class="fragment">
+                隱私工具：同意模式、資料保留期、區域化設定
+              </li>
+              <li class="fragment">
+                DebugView：即時檢查事件有沒有送到、參數對不對
+              </li>
             </ul>
           </section>
         </section>
